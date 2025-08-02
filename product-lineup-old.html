@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酒造り | 黒龍酒造 - 黒龍・九頭龍</title>
+    <meta name="description" content="黒龍酒造の酒造り。「永遠へつながる一献」黒龍と「自由の扉をあける一杯」九頭龍。">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/japanese-modern.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/google-translate.css">
+    <link rel="stylesheet" href="css/ai-sakura-chatbot.css">
+    <link rel="stylesheet" href="css/mobile-responsive.css">
+    <link rel="stylesheet" href="css/header-mobile-style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="ai-sakura-icon.png">
+    
+    <!-- OGP Tags -->
+    <meta property="og:title" content="酒造り | 黒龍酒造 - 黒龍・九頭龍">
+    <meta property="og:description" content="黒龍酒造の酒造り。「永遠へつながる一献」黒龍と「自由の扉をあける一杯」九頭龍。">
+    <meta property="og:url" content="https://www.kokuryu.co.jp/ja/product-lineup.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/kokuryu-og-image.jpg">
+    <meta property="og:site_name" content="黒龍酒造">
+    <meta property="og:locale" content="ja_JP">
+    
+    <style>
+        .product-lineup-main {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('assets/images/sake-pattern.svg') repeat;
+            opacity: 0.1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif JP', serif;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-section {
+            background: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+        }
+        
+        .filter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .filter-btn {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 120px;
+            justify-content: center;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border-color: #2980b9;
+        }
+        
+        .filter-btn .filter-icon {
+            font-size: 1.2rem;
+        }
+        
+        .products-section {
+            padding: 3rem 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .category-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .category-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            font-family: 'Noto Serif JP', serif;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 2px;
+        }
+        
+        .category-description {
+            font-size: 1.1rem;
+            color: #6c757d;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            max-height: 180px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-badge.premium {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+        
+        .product-badge.seasonal {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+        
+        .product-badge.traditional {
+            background: linear-gradient(135deg, #8e44ad, #7d3c98);
+        }
+        
+        .product-badge.fruit {
+            background: linear-gradient(135deg, #e91e63, #ad1457);
+        }
+        
+        .product-badge.limited {
+            background: linear-gradient(135deg, #16a085, #1abc9c);
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-header {
+            margin-bottom: 1rem;
+        }
+        
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        
+        .product-type {
+            display: inline-block;
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .product-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .spec-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        
+        .spec-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .spec-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .product-description {
+            color: #6c757d;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .product-details-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-details-btn:hover {
+            background: linear-gradient(135deg, #2980b9, #1f618d);
+            transform: translateY(-1px);
+        }
+        
+        .product-details-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .product-details-btn:hover::before {
+            left: 100%;
+        }
+        
+        .product-details {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-details.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+        }
+        
+        .details-modal {
+            background: white;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-details.active .details-modal {
+            transform: scale(1);
+        }
+        
+        .details-header {
+            padding: 2rem 2rem 1rem;
+            border-bottom: 1px solid #e9ecef;
+            position: relative;
+        }
+        
+        .details-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6c757d;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .details-close:hover {
+            background: #f8f9fa;
+            color: #dc3545;
+        }
+        
+        .details-content {
+            padding: 2rem;
+        }
+        
+        .details-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .details-section h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .details-section p {
+            color: #6c757d;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-section {
+            margin-bottom: 5rem;
+        }
+        
+        .category-section[data-category] {
+            display: block;
+        }
+        
+        .category-section.hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .filter-buttons {
+                gap: 0.3rem;
+            }
+            
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+                min-width: 100px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .product-specs {
+                grid-template-columns: 1fr;
+            }
+            
+            .details-modal {
+                width: 95%;
+                margin: 1rem;
+            }
+            
+            .details-header,
+            .details-content {
+                padding: 1.5rem;
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stagger-delay {
+            animation-delay: var(--delay, 0s);
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-content">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <a href="index.html" class="logo">黒龍酒造</a>
+            <div class="header-translate-container">
+                <div class="translate-dropdown">
+                    <button class="translate-btn" onclick="toggleTranslateDropdown()">
+                        <span class="current-lang-flag">🇯🇵</span>
+                        <span class="current-lang-text">日本語</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="translate-options" id="translateOptions" style="display: none;">
+                        <div class="translate-option" onclick="translateToLanguage('ja')">
+                            <span class="flag">🇯🇵</span>
+                            <span class="lang-name">日本語</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('en')">
+                            <span class="flag">🇺🇸</span>
+                            <span class="lang-name">English</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('ko')">
+                            <span class="flag">🇰🇷</span>
+                            <span class="lang-name">한국어</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('zh')">
+                            <span class="flag">🇨🇳</span>
+                            <span class="lang-name">中文</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav" id="mainNav">
+                <a href="index.html#philosophy" class="nav-link">哲学</a>
+                <a href="product-lineup.html" class="nav-link active">酒造り</a>
+                <a href="index.html#distributors" class="nav-link">特約店</a>
+                <a href="index.html#news" class="nav-link">お知らせ</a>
+                <a href="index.html#company" class="nav-link">会社概要</a>
+                <a href="index.html#contact" class="nav-link">お問い合わせ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="product-lineup-main">
+        <!-- ヒーローセクション -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content fade-in">
+                    <h1 class="hero-title">黒龍・九頭龍 酒造り</h1>
+                    <p class="hero-subtitle">「永遠へつながる一献」黒龍</p>
+                    <p class="hero-subtitle">「自由の扉をあける一杯」九頭龍</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- フィルターセクション -->
+        <section class="filter-section">
+            <div class="filter-container">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-category="all">
+                        <span class="filter-icon">🍶</span>
+                        <span>全商品</span>
+                    </button>
+                    <button class="filter-btn" data-category="daiginjo">
+                        <span class="filter-icon">✨</span>
+                        <span>純米大吟醸・大吟醸</span>
+                    </button>
+                    <button class="filter-btn" data-category="junmai-ginjo">
+                        <span class="filter-icon">🌸</span>
+                        <span>純米吟醸</span>
+                    </button>
+                    <button class="filter-btn" data-category="junmai">
+                        <span class="filter-icon">🌾</span>
+                        <span>純米酒</span>
+                    </button>
+                    <button class="filter-btn" data-category="seasonal">
+                        <span class="filter-icon">🍃</span>
+                        <span>季節品・生酒</span>
+                    </button>
+                    <button class="filter-btn" data-category="traditional">
+                        <span class="filter-icon">🏮</span>
+                        <span>哲学</span>
+                    </button>
+                    <button class="filter-btn" data-category="fruit">
+                        <span class="filter-icon">🍑</span>
+                        <span>果実リキュール</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 商品セクション -->
+        <section class="products-section">
+            <div class="container">
+                
+                <!-- 純米大吟醸・大吟醸 -->
+                <div class="category-section fade-in" data-category="daiginjo">
+                    <div class="category-header">
+                        <h2 class="category-title">純米大吟醸・大吟醸</h2>
+                        <p class="category-description">ハレの日に楽しむお酒。最高級の酒米を丁寧に磨き上げた、香り高く繊細な味わいの最高峰シリーズ</p>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.1s">
+                            <div class="product-image">
+                                <div class="product-badge premium">大吟醸原酒</div>
+                                <img src="assets/images/sake/sizukuishi.jpg" alt="大吟醸 しずく酒">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">大吟醸 しずく酒</h3>
+                                    <span class="product-type">大吟醸原酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">吟の夢（高知）100%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">40%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">17%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">少し冷やして、オンザロック</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    袋つりで一滴一滴丁寧に搾ったしずく酒。高知県産「吟の夢」を40%まで磨き上げた、香り高く上品な味わいの大吟醸原酒です。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('daiginjo-sizuku')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.2s">
+                            <div class="product-image">
+                                <div class="product-badge premium">純米大吟醸</div>
+                                <img src="assets/images/sake/sizukuishi-junmai.jpg" alt="純米大吟醸 しずく酒">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">純米大吟醸 しずく酒</h3>
+                                    <span class="product-type">純米大吟醸酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">吟の夢（高知）</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">40%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">16%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">少し冷やして</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    純米造りで醸したしずく酒。米の旨みと洗練された香りが調和した、豊能梅の最高峰純米大吟醸です。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('junmai-daiginjo-sizuku')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.3s">
+                            <div class="product-image">
+                                <div class="product-badge premium">大吟醸原酒</div>
+                                <img src="assets/images/sake/oujyu.jpg" alt="鴬寿オウジュ">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">大吟醸原酒「鴬寿」オウジュ</h3>
+                                    <span class="product-type">大吟醸原酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">吟の夢（高知）100%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">40%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">17%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">少し冷やして、オンザロック</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    春の鶯（うぐいす）をイメージした大吟醸原酒。華やかな香りと深みのある味わいが特徴です。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('oujyu')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.4s">
+                            <div class="product-image">
+                                <div class="product-badge premium">純米大吟醸</div>
+                                <img src="assets/images/sake/ryusou.jpg" alt="龍奏">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">純米大吟醸 龍奏</h3>
+                                    <span class="product-type">純米大吟醸酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">吟の夢（高知）</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">40%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">16%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">少し冷やして</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    龍が奏でる美しい調べをイメージした純米大吟醸。上品な香りと深い味わいの逸品です。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('ryusou')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 純米吟醸 -->
+                <div class="category-section fade-in" data-category="junmai-ginjo">
+                    <div class="category-header">
+                        <h2 class="category-title">純米吟醸</h2>
+                        <p class="category-description">フルーティーで幅広い料理と相性の良いワンランク上の食中酒</p>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.1s">
+                            <div class="product-image">
+                                <div class="product-badge">純米吟醸</div>
+                                <img src="assets/images/sake/gin-no-yume.jpg" alt="純米吟醸 吟の夢">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">純米吟醸 吟の夢</h3>
+                                    <span class="product-type">純米吟醸酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">吟の夢（高知）</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">50%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">16%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">少し冷やして、食中酒</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    高知県産「吟の夢」100%使用。フルーティーな香りと上品な味わいが特徴の純米吟醸酒です。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('gin-no-yume')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.2s">
+                            <div class="product-image">
+                                <div class="product-badge">純米吟醸</div>
+                                <img src="assets/images/sake/toyonoume-junmai-ginjo.jpg" alt="豊能梅 純米吟醸">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">豊能梅 純米吟醸</h3>
+                                    <span class="product-type">純米吟醸酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">松山三井（愛媛）</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">50%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">16%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">少し冷やして、食中酒</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    愛媛県産「松山三井」を使用した純米吟醸。バランスの取れた美味しさで、様々な料理とよく合います。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('toyonoume-junmai-ginjo')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.3s">
+                            <div class="product-image">
+                                <div class="product-badge">純米吟醸</div>
+                                <img src="assets/images/sake/itowokashi.jpg" alt="純米吟醸 いとをかし">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">純米吟醸 いとをかし</h3>
+                                    <span class="product-type">純米吟醸</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">県産米</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">60%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">14%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">よく冷やして</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    低アルコールで上品な味わいの純米吟醸。「いとをかし」（趣がある）という名前の通り、雅な風味が楽しめます。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('itowokashi')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 純米酒 -->
+                <div class="category-section fade-in" data-category="junmai">
+                    <div class="category-header">
+                        <h2 class="category-title">純米酒</h2>
+                        <p class="category-description">日常の晩酌酒。爽やかな香り土佐酒らしい軽快な辛口</p>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.1s">
+                            <div class="product-image">
+                                <div class="product-badge">純米酒</div>
+                                <img src="assets/images/sake/tosa-kinzo-junmai.jpg" alt="土佐金蔵 純米酒">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">土佐金蔵 純米酒</h3>
+                                    <span class="product-type">純米酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">高知米</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">65%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">15%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">少し冷やして、常温、ぬる燗、上燗、熱燗</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    高知米を使用した純米酒。土佐らしい軽快で辛口の味わいが特徴で、様々な温度帯で楽しめます。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('tosa-kinzo-junmai')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.2s">
+                            <div class="product-image">
+                                <div class="product-badge">特別純米</div>
+                                <img src="assets/images/sake/tosa-kinzo-tokubetsu.jpg" alt="土佐金蔵 特別純米酒 深海酵母仕込">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">土佐金蔵 特別純米酒 深海酵母仕込</h3>
+                                    <span class="product-type">特別純米酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">土佐麗（高知）</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">60%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">15%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">少し冷やして、常温</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    高知県産「土佐麗」を使用し、深海酵母で仕込んだ特別純米酒。独特の風味と深みが楽しめます。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('tosa-kinzo-tokubetsu')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.3s">
+                            <div class="product-image">
+                                <div class="product-badge">特別純米</div>
+                                <img src="assets/images/sake/toyonoume-gin-no-yume.jpg" alt="豊能梅 特別純米 吟の夢">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">豊能梅 特別純米 吟の夢</h3>
+                                    <span class="product-type">特別純米酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">吟の夢（高知）</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">60%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">15%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">冷やして、常温で、燗で鰹のたたきと</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    高知県産「吟の夢」を使用した特別純米酒。鰹のたたきとの相性が抜群で、高知の食文化を代表する組み合わせです。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('toyonoume-gin-no-yume')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 季節品・生酒 -->
+                <div class="category-section fade-in" data-category="seasonal">
+                    <div class="category-header">
+                        <h2 class="category-title">季節品・生酒</h2>
+                        <p class="category-description">季節の移ろいとともに楽しむ、限定品と生酒の特別なライン</p>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.1s">
+                            <div class="product-image">
+                                <div class="product-badge seasonal">活性生酒</div>
+                                <img src="assets/images/sake/itowokashi-kassei.jpg" alt="純米吟醸 いとをかし活性 うすにごり">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">純米吟醸 いとをかし活性 うすにごり</h3>
+                                    <span class="product-type">純米吟醸生酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">松山三井</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">60%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">14%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">発泡性有り、よく冷やして</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    発泡性のある活性生酒。微細な泡と共に楽しむ、爽やかで華やかな味わいの季節限定品です。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('itowokashi-kassei')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.2s">
+                            <div class="product-image">
+                                <div class="product-badge seasonal">生酒</div>
+                                <img src="assets/images/sake/itowokashi-nama.jpg" alt="純米吟醸 いとをかし生酒">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">純米吟醸 いとをかし生酒</h3>
+                                    <span class="product-type">純米吟醸生酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">県産米</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">60%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">14%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">よく冷やして</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    火入れをしていない生酒版の「いとをかし」。フレッシュな香りと生き生きとした味わいが特徴です。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('itowokashi-nama')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.3s">
+                            <div class="product-image">
+                                <div class="product-badge seasonal">おりがらみ</div>
+                                <img src="assets/images/sake/origarami-nama.jpg" alt="純米吟醸 おりがらみ生酒">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">純米吟醸 おりがらみ生酒</h3>
+                                    <span class="product-type">純米吟醸生酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">松山三井（愛媛）</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">50%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">16%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">少し冷やして</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    搾りたての醪の「おり」が入った生酒。濃厚でコクのある味わいと微かな炭酸感が楽しめます。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('origarami-nama')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.4s">
+                            <div class="product-image">
+                                <div class="product-badge limited">限定生酒</div>
+                                <img src="assets/images/sake/gin-no-yume-nama.jpg" alt="純米吟醸 吟の夢 限定生酒">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">純米吟醸 吟の夢 限定生酒</h3>
+                                    <span class="product-type">純米吟醸生酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">吟の夢（高知）</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">50%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">16%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">販売期間</span>
+                                        <span class="spec-value">4月下旬～8月末</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    4月下旬から8月末までの限定品。高知県産「吟の夢」の生酒で、夏にぴったりの爽やかな味わいです。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('gin-no-yume-nama')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.5s">
+                            <div class="product-image">
+                                <div class="product-badge seasonal">夏限定</div>
+                                <img src="assets/images/sake/tosa-natsu-jungin.jpg" alt="豊能梅 土佐の夏純吟">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">豊能梅 土佐の夏純吟</h3>
+                                    <span class="product-type">純米吟醸</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">松山三井等</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">60%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">16%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">冷やして</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    夏の暑さに負けない、爽やかで飲みやすい純米吟醸。土佐の夏を涼しく彩る季節限定酒です。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('tosa-natsu-jungin')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 昔ながらのお酒 -->
+                <div class="category-section fade-in" data-category="traditional">
+                    <div class="category-header">
+                        <h2 class="category-title">昔ながらのお酒</h2>
+                        <p class="category-description">伝統の製法で醸した、懐かしい味わいの地酒</p>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.1s">
+                            <div class="product-image">
+                                <div class="product-badge traditional">楽鴬</div>
+                                <img src="assets/images/sake/rakuou.jpg" alt="豊能梅 楽鴬ラクオウ">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">豊能梅 楽鴬ラクオウ（旧1級）</h3>
+                                    <span class="product-type">普通酒、上撰</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">高知県産米</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">70%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">15%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">冷やして、常温で、熱燗でどろめ、皿鉢料理と</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    旧1級の格付けを持つ上撰酒。どろめや皿鉢料理など、高知の郷土料理との相性が抜群です。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('rakuou')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.2s">
+                            <div class="product-image">
+                                <div class="product-badge traditional">おり酒</div>
+                                <img src="assets/images/sake/ori-zake.jpg" alt="おり酒">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">おり酒</h3>
+                                    <span class="product-type">普通酒、濁り酒</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">高知県産米 フクヒカリなど</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">70%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">18%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">冷やして、オンザロック、常温、ソーダ割り</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    昔ながらの濁り酒。高いアルコール度数で濃厚な味わい。様々な飲み方で楽しめる個性的な一本です。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('ori-zake')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 果実リキュール -->
+                <div class="category-section fade-in" data-category="fruit">
+                    <div class="category-header">
+                        <h2 class="category-title">果実リキュール</h2>
+                        <p class="category-description">高知の豊かな果実を使った、甘く香り豊かなリキュール</p>
+                    </div>
+                    <div class="products-grid">
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.1s">
+                            <div class="product-image">
+                                <div class="product-badge fruit">ゆず酒</div>
+                                <img src="assets/images/sake/yasashii-yuzu.jpg" alt="やさしい ゆず酒">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">やさしい ゆず酒</h3>
+                                    <span class="product-type">リキュール</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原材料</span>
+                                        <span class="spec-value">清酒、ゆず果汁、黒酵母βグルカン、糖類</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">8%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">日本酒度</span>
+                                        <span class="spec-value">-30</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">よく冷やして、食前酒、風呂上り</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    高知県産ゆずを使用した優しい味わいのリキュール。健康に良い黒酵母βグルカン配合で、風呂上りにもおすすめです。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('yasashii-yuzu')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.2s">
+                            <div class="product-image">
+                                <div class="product-badge fruit">梅酒</div>
+                                <img src="assets/images/sake/tosa-umeshu.jpg" alt="豊能梅 土佐の梅酒">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">豊能梅 土佐の梅酒</h3>
+                                    <span class="product-type">リキュール</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原材料</span>
+                                        <span class="spec-value">清酒、南高梅、糖類</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">12%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">日本酒度</span>
+                                        <span class="spec-value">-50</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">ストレートで、少し冷やして、食前酒に</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    最高級の南高梅を使用した本格梅酒。清酒ベースで上品な甘さと梅の香りが楽しめます。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('tosa-umeshu')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card fade-in stagger-delay" style="--delay: 0.3s">
+                            <div class="product-image">
+                                <div class="product-badge fruit">新高梨</div>
+                                <img src="assets/images/sake/maruhari-nouveau.jpg" alt="まるはりヌーボー">
+                            </div>
+                            <div class="product-content">
+                                <div class="product-header">
+                                    <h3 class="product-name">まるはりヌーボー</h3>
+                                    <span class="product-type">リキュール</span>
+                                </div>
+                                <div class="product-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">原材料</span>
+                                        <span class="spec-value">清酒、針木新高梨果汁、糖類</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">アルコール分</span>
+                                        <span class="spec-value">8%</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">日本酒度</span>
+                                        <span class="spec-value">-60</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">飲み方</span>
+                                        <span class="spec-value">よく冷やして、サイダー割り、シャーベット状で</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    高知県針木の新高梨を使用したフルーティーなリキュール。サイダー割りやシャーベット状でも楽しめます。
+                                </p>
+                                <button class="product-details-btn" onclick="openProductDetails('maruhari-nouveau')">
+                                    詳細を見る
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 商品詳細モーダル -->
+    <div id="productDetailsModal" class="product-details">
+        <div class="details-modal">
+            <div class="details-header">
+                <h3 id="modalProductName">商品名</h3>
+                <button class="details-close" onclick="closeProductDetails()">✕</button>
+            </div>
+            <div class="details-content" id="modalProductContent">
+                <!-- 動的に生成される詳細内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>高木酒造</h3>
+                <p>豊能梅 - 高知の風土と共に130余年</p>
+                <p style="margin-top: 1rem;">高知の素材をできる限り使用した酒造り</p>
+            </div>
+            <div class="footer-section">
+                <h3>こだわりの素材</h3>
+                <p>仕込み水: 物部川の伏流水</p>
+                <p>酒米: 吟の夢・土佐麗</p>
+                <p>酵母: 高知酵母</p>
+            </div>
+            <div class="footer-section">
+                <h3>所在地・連絡先</h3>
+                <p>〒781-5603</p>
+                <p>高知県香南市夢野町山川1238番地</p>
+                <p>TEL: 0887-54-3100</p>
+                <p>FAX: 0887-54-3101</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 高木酒造. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/google-translate-api.js"></script>
+    <script src="js/ai-sakura-chatbot.js"></script>
+    
+    <script>
+        // フィルター機能
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const categorySection = document.querySelectorAll('.category-section');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // アクティブボタンの切り替え
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // カテゴリーセクションの表示/非表示
+                    categorySection.forEach(section => {
+                        if (category === 'all') {
+                            section.style.display = 'block';
+                        } else {
+                            const sectionCategory = section.getAttribute('data-category');
+                            section.style.display = sectionCategory === category ? 'block' : 'none';
+                        }
+                    });
+                    
+                    // スムーズスクロール
+                    if (category !== 'all') {
+                        const targetSection = document.querySelector(`[data-category="${category}"]`);
+                        if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            });
+        });
+
+        // 商品詳細モーダル（実際の商品データを追加）
+        const productDetails = {
+            'daiginjo-sizuku': {
+                name: '大吟醸 しずく酒',
+                content: `
+                    <div class="details-section">
+                        <h4>商品概要</h4>
+                        <p><strong>種別:</strong> 大吟醸原酒</p>
+                        <p><strong>原料米:</strong> 吟の夢（高知）100%</p>
+                        <p><strong>精米歩合:</strong> 40%</p>
+                        <p><strong>アルコール分:</strong> 17%</p>
+                        <p><strong>製法:</strong> 袋つり</p>
+                    </div>
+                    <div class="details-section">
+                        <h4>味わい・香り</h4>
+                        <p><strong>香り:</strong> 華やかで上品な吟醸香</p>
+                        <p><strong>味わい:</strong> 繊細で深みのある味わい</p>
+                        <p><strong>特徴:</strong> 一滴一滴丁寧に搾った贅沢な製法</p>
+                        <p><strong>おすすめ飲み方:</strong> 少し冷やして（10-12℃）、オンザロックで</p>
+                    </div>
+                    <div class="details-section">
+                        <h4>ペアリング</h4>
+                        <p><strong>和食:</strong> 刺身、懐石料理、白身魚の煮付け</p>
+                        <p><strong>洋食:</strong> カルパッチョ、チーズ</p>
+                        <p><strong>特別な日:</strong> お祝い事、記念日に最適</p>
+                    </div>
+                `
+            },
+            'junmai-daiginjo-sizuku': {
+                name: '純米大吟醸 しずく酒',
+                content: `
+                    <div class="details-section">
+                        <h4>商品概要</h4>
+                        <p><strong>種別:</strong> 純米大吟醸酒</p>
+                        <p><strong>原料米:</strong> 吟の夢（高知）</p>
+                        <p><strong>精米歩合:</strong> 40%</p>
+                        <p><strong>アルコール分:</strong> 16%</p>
+                        <p><strong>製法:</strong> 純米造り・袋つり</p>
+                    </div>
+                    <div class="details-section">
+                        <h4>味わい・香り</h4>
+                        <p><strong>香り:</strong> 洗練された上品な香り</p>
+                        <p><strong>味わい:</strong> 米の旨みと香りの調和</p>
+                        <p><strong>特徴:</strong> 純米造りならではの深み</p>
+                        <p><strong>おすすめ飲み方:</strong> 少し冷やして（8-10℃）</p>
+                    </div>
+                    <div class="details-section">
+                        <h4>ペアリング</h4>
+                        <p><strong>和食:</strong> 高級刺身、会席料理</p>
+                        <p><strong>洋食:</strong> フレンチ、イタリアン</p>
+                        <p><strong>用途:</strong> 贈答品、特別な接待に</p>
+                    </div>
+                `
+            },
+            'gin-no-yume': {
+                name: '純米吟醸 吟の夢',
+                content: `
+                    <div class="details-section">
+                        <h4>商品概要</h4>
+                        <p><strong>種別:</strong> 純米吟醸酒</p>
+                        <p><strong>原料米:</strong> 吟の夢（高知）</p>
+                        <p><strong>精米歩合:</strong> 50%</p>
+                        <p><strong>アルコール分:</strong> 16%</p>
+                        <p><strong>特徴:</strong> 高知県産酒米100%使用</p>
+                    </div>
+                    <div class="details-section">
+                        <h4>味わい・香り</h4>
+                        <p><strong>香り:</strong> フルーティーで華やか</p>
+                        <p><strong>味わい:</strong> 上品で幅広い料理に合う</p>
+                        <p><strong>特徴:</strong> ワンランク上の食中酒</p>
+                        <p><strong>おすすめ飲み方:</strong> 少し冷やして、食中酒として</p>
+                    </div>
+                    <div class="details-section">
+                        <h4>ペアリング</h4>
+                        <p><strong>和食:</strong> 天ぷら、煮物、焼き魚</p>
+                        <p><strong>洋食:</strong> 白身魚のソテー、チキン料理</p>
+                        <p><strong>用途:</strong> 日常の食事から特別な日まで</p>
+                    </div>
+                `
+            },
+            'tosa-kinzo-junmai': {
+                name: '土佐金蔵 純米酒',
+                content: `
+                    <div class="details-section">
+                        <h4>商品概要</h4>
+                        <p><strong>種別:</strong> 純米酒</p>
+                        <p><strong>原料米:</strong> 高知米</p>
+                        <p><strong>精米歩合:</strong> 65%</p>
+                        <p><strong>アルコール分:</strong> 15%</p>
+                        <p><strong>特徴:</strong> 土佐酒らしい軽快な辛口</p>
+                    </div>
+                    <div class="details-section">
+                        <h4>味わい・香り</h4>
+                        <p><strong>香り:</strong> 爽やかで上品</p>
+                        <p><strong>味わい:</strong> 軽快で辛口、飲み飽きしない</p>
+                        <p><strong>特徴:</strong> 日常の晩酌に最適</p>
+                        <p><strong>おすすめ飲み方:</strong> 少し冷やして、常温、ぬる燗、上燗、熱燗</p>
+                    </div>
+                    <div class="details-section">
+                        <h4>ペアリング</h4>
+                        <p><strong>和食:</strong> 刺身、焼き魚、煮物</p>
+                        <p><strong>郷土料理:</strong> 鰹のたたき、皿鉢料理</p>
+                        <p><strong>用途:</strong> 毎日の晩酌、家庭料理と一緒に</p>
+                    </div>
+                `
+            },
+            'yasashii-yuzu': {
+                name: 'やさしい ゆず酒',
+                content: `
+                    <div class="details-section">
+                        <h4>商品概要</h4>
+                        <p><strong>種別:</strong> リキュール</p>
+                        <p><strong>原材料:</strong> 清酒、ゆず果汁、黒酵母βグルカン、糖類/酸味料</p>
+                        <p><strong>アルコール分:</strong> 8%</p>
+                        <p><strong>日本酒度:</strong> -30</p>
+                        <p><strong>酸度:</strong> 3.0</p>
+                    </div>
+                    <div class="details-section">
+                        <h4>味わい・香り</h4>
+                        <p><strong>香り:</strong> 爽やかなゆずの香り</p>
+                        <p><strong>味わい:</strong> やさしい甘さと程よい酸味</p>
+                        <p><strong>特徴:</strong> 健康に良い黒酵母βグルカン配合</p>
+                        <p><strong>おすすめ飲み方:</strong> よく冷やして、食前酒、風呂上りに</p>
+                    </div>
+                    <div class="details-section">
+                        <h4>楽しみ方</h4>
+                        <p><strong>ストレート:</strong> よく冷やしてそのまま</p>
+                        <p><strong>ロック:</strong> 氷を入れてゆっくりと</p>
+                        <p><strong>ソーダ割り:</strong> 炭酸水で割って爽やかに</p>
+                        <p><strong>特別な時:</strong> リラックスタイム、女子会に</p>
+                    </div>
+                `
+            }
+            // 他の商品も同様に追加...
+        };
+
+        function openProductDetails(productId) {
+            const modal = document.getElementById('productDetailsModal');
+            const productName = document.getElementById('modalProductName');
+            const productContent = document.getElementById('modalProductContent');
+            
+            const product = productDetails[productId];
+            if (product) {
+                productName.textContent = product.name;
+                productContent.innerHTML = product.content;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                // デフォルトコンテンツ
+                productName.textContent = '商品詳細';
+                productContent.innerHTML = '<p>商品の詳細情報を準備中です。しばらくお待ちください。</p>';
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeProductDetails() {
+            const modal = document.getElementById('productDetailsModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // モーダル外クリックで閉じる
+        document.getElementById('productDetailsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeProductDetails();
+            }
+        });
+
+        // ESCキーで閉じる
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeProductDetails();
+            }
+        });
+
+        // スクロールアニメーション
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // モバイルメニュー切り替え
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+
+        // メディアクエリでモバイルメニューボタン表示制御
+        const mediaQuery = window.matchMedia('(max-width: 768px)');
+        function handleMediaQuery(e) {
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            if (e.matches) {
+                menuBtn.style.display = 'block';
+            } else {
+                menuBtn.style.display = 'none';
+                document.getElementById('mainNav').classList.remove('active');
+            }
+        }
+        mediaQuery.addListener(handleMediaQuery);
+        handleMediaQuery(mediaQuery);
+    </script>
+</body>
+</html>

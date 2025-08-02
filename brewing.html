@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酒造り - 黒龍・九頭龍 | 黒龍酒造</title>
+    <meta name="description" content="黒龍酒造の酒造り。「永遠へつながる一献」黒龍と「自由の扉をあける一杯」九頭龍をご紹介します。">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/japanese-modern.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/google-translate.css">
+    <link rel="stylesheet" href="css/ai-sakura-chatbot.css">
+    <link rel="stylesheet" href="css/mobile-responsive.css">
+    <link rel="stylesheet" href="css/header-mobile-style.css">
+    <link rel="stylesheet" href="css/kokuryu-theme.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="ai-sakura-icon.png">
+    
+    <style>
+        :root {
+            --kokuryu-primary: #1a1a2e;
+            --kokuryu-secondary: #16213e;
+            --kokuryu-accent: #f39c12;
+            --kokuryu-gold: #d4af37;
+            --kuzuryu-primary: #2ecc71;
+            --kuzuryu-secondary: #27ae60;
+            --kuzuryu-accent: #1abc9c;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --pure-white: #ffffff;
+            --light-gray: #f8f9fa;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        .main-content {
+            padding: 8rem 0 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Noto Serif JP', serif;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* 酒造情報セクション */
+        .brewing-info-section {
+            padding: 6rem 0;
+            background: #f8f9fa;
+        }
+        
+        .brewing-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .brewing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .brewing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        
+        .brewing-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        
+        .brewing-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .brewing-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        /* 哲学セクション */
+        .philosophy-section {
+            padding: 6rem 0;
+            background: white;
+        }
+        
+        .philosophy-content {
+            text-align: center;
+        }
+        
+        .philosophy-quote {
+            margin: 3rem 0 4rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .philosophy-quote blockquote {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--text-dark);
+            margin: 0;
+            line-height: 1.6;
+            font-family: 'Noto Serif JP', serif;
+        }
+        
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .philosophy-item {
+            text-align: left;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid var(--kokuryu-gold);
+        }
+        
+        .philosophy-item h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .philosophy-item p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        
+        /* ブランドセクション */
+        .brand-section {
+            padding: 0;
+        }
+        
+        .kokuryu-section {
+            background: white;
+        }
+        
+        .kuzuryu-section {
+            background: #f8f9fa;
+        }
+        
+        .brand-wrapper {
+            padding: 6rem 0;
+        }
+        
+        .brand-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+        
+        .brand-header-content h2 {
+            font-size: 5rem;
+            font-weight: 700;
+            font-family: 'Noto Serif JP', serif;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+        
+        .kokuryu-section .brand-header-content h2 {
+            background: linear-gradient(135deg, var(--kokuryu-gold), var(--kokuryu-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .kuzuryu-section .brand-header-content h2 {
+            color: var(--kuzuryu-primary);
+        }
+        
+        .brand-tagline {
+            font-size: 2rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .kokuryu-section .brand-tagline {
+            color: var(--kokuryu-gold);
+        }
+        
+        .kuzuryu-section .brand-tagline {
+            color: var(--kuzuryu-primary);
+        }
+        
+        .brand-description {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--text-dark);
+        }
+        
+        .brand-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .brand-image-placeholder {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .kokuryu-section .brand-image-placeholder {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(243, 156, 18, 0.1));
+            border: 2px solid var(--kokuryu-gold);
+        }
+        
+        .kuzuryu-section .brand-image-placeholder {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(26, 188, 156, 0.1));
+            border: 2px solid var(--kuzuryu-primary);
+        }
+        
+        .brand-story {
+            padding: 6rem 0;
+            text-align: center;
+        }
+        
+        .kokuryu-section .brand-story {
+            background: linear-gradient(135deg, var(--kokuryu-primary) 0%, var(--kokuryu-secondary) 100%);
+            color: white;
+        }
+        
+        .kuzuryu-section .brand-story {
+            background: linear-gradient(135deg, var(--kuzuryu-primary) 0%, var(--kuzuryu-secondary) 100%);
+            color: white;
+        }
+        
+        .story-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            font-family: 'Noto Serif JP', serif;
+        }
+        
+        .kokuryu-section .story-title {
+            color: var(--kokuryu-gold);
+        }
+        
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.3rem;
+            line-height: 2;
+            opacity: 0.95;
+        }
+        
+        .brand-features {
+            padding: 6rem 0;
+        }
+        
+        .features-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .features-title {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Noto Serif JP', serif;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .features-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+        
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .feature-row {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        
+        .feature-number {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Noto Serif JP', serif;
+        }
+        
+        .kokuryu-section .feature-number {
+            background: linear-gradient(135deg, var(--kokuryu-gold), var(--kokuryu-accent));
+            color: white;
+        }
+        
+        .kuzuryu-section .feature-number {
+            background: linear-gradient(135deg, var(--kuzuryu-primary), var(--kuzuryu-secondary));
+            color: white;
+        }
+        
+        .feature-content h4 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .feature-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+        
+        .products-showcase {
+            padding: 6rem 0;
+        }
+        
+        .kokuryu-section .products-showcase {
+            background: #f8f9fa;
+        }
+        
+        .kuzuryu-section .products-showcase {
+            background: white;
+        }
+        
+        .showcase-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .showcase-title {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Noto Serif JP', serif;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .showcase-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+        
+        .products-detailed {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            padding: 3rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            align-items: center;
+        }
+        
+        .kuzuryu-section .products-showcase .product-detail {
+            background: #f8f9fa;
+        }
+        
+        .product-detail:nth-child(even) {
+            grid-template-columns: 2fr 1fr;
+        }
+        
+        .product-detail:nth-child(even) .product-image-area {
+            grid-column: 2;
+        }
+        
+        .product-detail:nth-child(even) .product-info {
+            grid-column: 1;
+            grid-row: 1;
+        }
+        
+        .product-image-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .product-bottle {
+            width: 200px;
+            height: 300px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+        
+        .kokuryu-section .product-bottle {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(243, 156, 18, 0.1));
+            border: 2px solid var(--kokuryu-gold);
+        }
+        
+        .kuzuryu-section .product-bottle {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(26, 188, 156, 0.1));
+            border: 2px solid var(--kuzuryu-primary);
+        }
+        
+        .product-info h4 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Noto Serif JP', serif;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+        
+        .product-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .kokuryu-section .product-subtitle {
+            color: var(--kokuryu-gold);
+        }
+        
+        .kuzuryu-section .product-subtitle {
+            color: var(--kuzuryu-primary);
+        }
+        
+        .product-specs-table {
+            margin-bottom: 2rem;
+        }
+        
+        .spec-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+        
+        .spec-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .spec-value {
+            color: var(--text-light);
+        }
+        
+        .product-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .brand-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+        }
+        
+        .brand-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .brand-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+        }
+        
+        .kokuryu-card::before {
+            background: linear-gradient(135deg, var(--kokuryu-gold), var(--kokuryu-accent));
+        }
+        
+        .kuzuryu-card::before {
+            background: linear-gradient(135deg, var(--kuzuryu-primary), var(--kuzuryu-secondary));
+        }
+        
+        .distributor-card::before {
+            background: linear-gradient(135deg, #6c757d, #495057);
+        }
+        
+        .brand-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            display: block;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+        
+        .brand-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Noto Serif JP', serif;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .brand-tagline {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        
+        .kokuryu-card .brand-tagline {
+            background: linear-gradient(135deg, var(--kokuryu-gold), var(--kokuryu-accent));
+        }
+        
+        .kuzuryu-card .brand-tagline {
+            background: linear-gradient(135deg, var(--kuzuryu-primary), var(--kuzuryu-secondary));
+        }
+        
+        .distributor-card .brand-tagline {
+            background: linear-gradient(135deg, #6c757d, #495057);
+        }
+        
+        .brand-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+        }
+        
+        .brand-link {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .kokuryu-card .brand-link {
+            color: var(--kokuryu-gold);
+            border-color: var(--kokuryu-gold);
+        }
+        
+        .kokuryu-card .brand-link:hover {
+            background: linear-gradient(135deg, var(--kokuryu-gold), var(--kokuryu-accent));
+            color: var(--kokuryu-primary);
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        .kuzuryu-card .brand-link {
+            color: var(--kuzuryu-primary);
+            border-color: var(--kuzuryu-primary);
+        }
+        
+        .kuzuryu-card .brand-link:hover {
+            background: linear-gradient(135deg, var(--kuzuryu-primary), var(--kuzuryu-secondary));
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.4);
+        }
+        
+        .distributor-card .brand-link {
+            color: #6c757d;
+            border-color: #6c757d;
+        }
+        
+        .distributor-card .brand-link:hover {
+            background: linear-gradient(135deg, #6c757d, #495057);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(108, 117, 125, 0.4);
+        }
+        
+        .brand-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .brand-link:hover::before {
+            left: 100%;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            
+            .brands-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .brand-card {
+                padding: 2rem;
+            }
+            
+            .brand-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .brand-title {
+                font-size: 2.5rem;
+            }
+            
+            .brand-tagline {
+                font-size: 1.4rem;
+            }
+            
+            .brand-icon-large {
+                font-size: 4rem;
+            }
+            
+            .brewing-details,
+            .philosophy-grid,
+            .features-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .brewing-card,
+            .philosophy-item,
+            .feature-item,
+            .product-item {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-content">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <a href="index.html" class="logo">黒龍酒造</a>
+            <div class="header-translate-container">
+                <div class="translate-dropdown">
+                    <button class="translate-btn" onclick="toggleTranslateDropdown()">
+                        <span class="current-lang-flag">🇯🇵</span>
+                        <span class="current-lang-text">日本語</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="translate-options" id="translateOptions" style="display: none;">
+                        <div class="translate-option" onclick="translateToLanguage('ja')">
+                            <span class="flag">🇯🇵</span>
+                            <span class="lang-name">日本語</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('en')">
+                            <span class="flag">🇺🇸</span>
+                            <span class="lang-name">English</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('ko')">
+                            <span class="flag">🇰🇷</span>
+                            <span class="lang-name">한국어</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('zh')">
+                            <span class="flag">🇨🇳</span>
+                            <span class="lang-name">中文</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav" id="mainNav">
+                <a href="index.html#philosophy" class="nav-link">哲学</a>
+                <a href="brewing.html" class="nav-link active">酒造り</a>
+                <a href="kokuryu.html" class="nav-link">黒龍</a>
+                <a href="kuzuryu.html" class="nav-link">九頭龍</a>
+                <a href="index.html#distributors" class="nav-link">特約店</a>
+                <a href="index.html#company" class="nav-link">会社概要</a>
+                <a href="index.html#contact" class="nav-link">お問い合わせ</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- メインコンテンツ -->
+    <main class="main-content">
+        
+        <!-- 酒造情報セクション -->
+        <section class="brewing-info-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">酒造情報</h2>
+                    <p class="section-subtitle">
+                        1804年の創業以来、黒龍酒造は伝統の技と現代の感性を融合させた酒造りを続けています。
+                    </p>
+                </div>
+                
+                <div class="brewing-details">
+                    <div class="brewing-card">
+                        <div class="brewing-icon">🌾</div>
+                        <h3>原料米へのこだわり</h3>
+                        <p>選び抜かれた山田錦、五百万石など、酒造りに最適な米を厳選。米一粒一粒に込められた自然の恵みを大切にしています。</p>
+                    </div>
+                    
+                    <div class="brewing-card">
+                        <div class="brewing-icon">✨</div>
+                        <h3>精米技術</h3>
+                        <p>最高峰の日本酒を造るためには、米を極限まで磨き上げることが必要です。黒龍の一部商品では35%まで精米し、米の芯の部分だけを使用します。</p>
+                    </div>
+                    
+                    <div class="brewing-card">
+                        <div class="brewing-icon">👥</div>
+                        <h3>職人の技</h3>
+                        <p>機械では代替できない職人の経験と勘。一つ一つの工程に心を込め、感性と技術で最高の一杯を造り上げます。</p>
+                    </div>
+                    
+                    <div class="brewing-card">
+                        <div class="brewing-icon">🌡️</div>
+                        <h3>温度管理</h3>
+                        <p>発酵温度の管理は日本酒の品質を左右する重要な要素。低温長期発酵により、繊細で芳采な香りを引き出します。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 哲学セクション -->
+        <section class="philosophy-section">
+            <div class="container">
+                <div class="philosophy-content">
+                    <h2 class="section-title">酒造りの哲学</h2>
+                    <div class="philosophy-quote">
+                        <blockquote>
+                            「なぜ酒を作るのかととわれれば、私たちはこう答えます。<br>
+                            人を感動させるためである、と。」
+                        </blockquote>
+                    </div>
+                    
+                    <div class="philosophy-grid">
+                        <div class="philosophy-item">
+                            <h3>品質第一主義</h3>
+                            <p>生産量よりも品質を重視し、一本一本に心を込めた酒造りを行っています。量よりも質、それが黒龍の伝統です。</p>
+                        </div>
+                        
+                        <div class="philosophy-item">
+                            <h3>伝統と革新</h3>
+                            <p>220年以上受け継がれた伝統の技を守りながら、時代に合った革新を続けています。古きを守り、新しきを知る。</p>
+                        </div>
+                        
+                        <div class="philosophy-item">
+                            <h3>感動を与える</h3>
+                            <p>一杯の酒が人の心を動かし、特別な瞬間を創り出す。そのために私たちは酒を造り続けています。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 黒龍セクション -->
+        <section class="brand-section kokuryu-section">
+            <div class="brand-wrapper">
+                <div class="container">
+                    <!-- ブランドヘッダー -->
+                    <div class="brand-header fade-in">
+                        <div class="brand-header-content">
+                            <h2>黒龍</h2>
+                            <p class="brand-tagline">永遠へつながる一献</p>
+                            <p class="brand-description">
+                                伝統の技と現代の感性が巡り合う、最高峰の日本酒。一滴一滴に込められた職人の想いと、長年培われた技術が生み出す深い味わい。特別な瞬間に相応しい、永遠へつながる一献です。
+                            </p>
+                        </div>
+                        <div class="brand-visual">
+                            <div class="brand-image-placeholder">
+                                🏆
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ブランドストーリー -->
+            <div class="brand-story">
+                <div class="container">
+                    <h3 class="story-title">伝統と革新の融合</h3>
+                    <div class="story-content">
+                        1804年の創業以来、黒龍酒造は品質第一の酒造りを貫いてまいりました。<br>
+                        黒龍は、その伝統の技に現代の感性を加えた最高峰の日本酒です。<br>
+                        一本一本に込められた職人の魂と、長年培われた技術が織りなす深い味わいをお楽しみください。
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 特徴 -->
+            <div class="brand-features">
+                <div class="container">
+                    <div class="features-header">
+                        <h3 class="features-title">黒龍の特徴</h3>
+                        <p class="features-subtitle">最高峰の日本酒を支える3つの要素</p>
+                    </div>
+                    
+                    <div class="features-list">
+                        <div class="feature-row fade-in">
+                            <div class="feature-number">1</div>
+                            <div class="feature-content">
+                                <h4>最高級の原料米</h4>
+                                <p>山田錦を中心とした酒米の王様を使用。米の品質に妥協なく、最高の素材だけを厳選しています。契約農家との密接な連携により、理想的な酒米の確保を実現しています。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-row fade-in">
+                            <div class="feature-number">2</div>
+                            <div class="feature-content">
+                                <h4>極限の精米技術</h4>
+                                <p>最高峰の石田屋では35%まで精米。米の中心部のみを使用し、純粋で雑味のない味わいを実現します。長時間をかけた丁寧な精米により、米本来の美味しさを最大限に引き出します。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-row fade-in">
+                            <div class="feature-number">3</div>
+                            <div class="feature-content">
+                                <h4>職人の匠の技</h4>
+                                <p>伝統的な手造りの技法を守り、一本一本丁寧に造り上げています。機械では代替できない職人の経験と勘により、量産ではなく芸術作品として仕上げています。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 商品ショーケース -->
+            <div class="products-showcase">
+                <div class="container">
+                    <div class="showcase-header">
+                        <h3 class="showcase-title">黒龍ラインナップ</h3>
+                        <p class="showcase-subtitle">それぞれ異なる個性を持つ黒龍シリーズ</p>
+                    </div>
+                    
+                    <div class="products-detailed">
+                        <!-- 石田屋 -->
+                        <div class="product-detail fade-in">
+                            <div class="product-image-area">
+                                <div class="product-bottle">🏆</div>
+                            </div>
+                            <div class="product-info">
+                                <h4>石田屋</h4>
+                                <p class="product-subtitle">創業者の名を冠した最高峰</p>
+                                <div class="product-specs-table">
+                                    <div class="spec-row">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">山田錦</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">35%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">アルコール度数</span>
+                                        <span class="spec-value">16%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">おすすめ温度</span>
+                                        <span class="spec-value">10-15℃</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    創業者石田屋二左衛門の名を冠した最高峰の大吟醸。35%まで磨き上げた山田錦を使用し、気品ある香りと透明感のある味わいが特徴です。
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- 二左衛門 -->
+                        <div class="product-detail fade-in">
+                            <div class="product-image-area">
+                                <div class="product-bottle">🌸</div>
+                            </div>
+                            <div class="product-info">
+                                <h4>二左衛門</h4>
+                                <p class="product-subtitle">伝統技法で醸された特別な逸品</p>
+                                <div class="product-specs-table">
+                                    <div class="spec-row">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">山田錦</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">40%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">アルコール度数</span>
+                                        <span class="spec-value">16.5%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">おすすめ温度</span>
+                                        <span class="spec-value">12-18℃</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    伝統的な手造りの技法で醸された純米大吟醸。深みのある味わいと上品な香りが調和した、黒龍の代表的な銘柄です。
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- 火いら寿 -->
+                        <div class="product-detail fade-in">
+                            <div class="product-image-area">
+                                <div class="product-bottle">🔥</div>
+                            </div>
+                            <div class="product-info">
+                                <h4>火いら寿</h4>
+                                <p class="product-subtitle">生酒の美味しさを追求</p>
+                                <div class="product-specs-table">
+                                    <div class="spec-row">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">五百万石</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">50%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">アルコール度数</span>
+                                        <span class="spec-value">17%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">おすすめ温度</span>
+                                        <span class="spec-value">8-12℃</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    火入れを行わない生酒の美味しさを追求した逸品。フレッシュで力強い味わいと、生酒ならではの豊かな香りをお楽しみいただけます。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 九頭龍セクション -->
+        <section class="brand-section kuzuryu-section">
+            <div class="brand-wrapper">
+                <div class="container">
+                    <!-- ブランドヘッダー -->
+                    <div class="brand-header fade-in">
+                        <div class="brand-header-content">
+                            <h2>九頭龍</h2>
+                            <p class="brand-tagline">自由の扉をあける一杯</p>
+                            <p class="brand-description">
+                                気軽に楽しめる、新しい発想と感性で生まれた日本酒。自由な発想から生まれた味わいは、日常の食事から特別な時間まで、幅広いシーンで会話と時間を豊かにします。
+                            </p>
+                        </div>
+                        <div class="brand-visual">
+                            <div class="brand-image-placeholder">
+                                🍃
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ブランドストーリー -->
+            <div class="brand-story">
+                <div class="container">
+                    <h3 class="story-title">自由な発想が生む新しい価値</h3>
+                    <div class="story-content">
+                        九頭龍は、伝統を大切にしながらも、自由な発想と感性で生まれた日本酒です。<br>
+                        気軽に楽しめる親しみやすさと、洗練された品質を両立し、<br>
+                        現代のライフスタイルに寄り添う日本酒として、多くの方々に愛され続けています。
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 特徴 -->
+            <div class="brand-features">
+                <div class="container">
+                    <div class="features-header">
+                        <h3 class="features-title">九頭龍の特徴</h3>
+                        <p class="features-subtitle">自由の扉をあける3つの要素</p>
+                    </div>
+                    
+                    <div class="features-list">
+                        <div class="feature-row fade-in">
+                            <div class="feature-number">1</div>
+                            <div class="feature-content">
+                                <h4>親しみやすい味わい</h4>
+                                <p>気軽に楽しめる親しみやすい味わい。日本酒初心者から玄人まで、多くの方に愛されています。洗練された品質でありながら、敷居の高さを感じさせない優しい味わいが特徴です。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-row fade-in">
+                            <div class="feature-number">2</div>
+                            <div class="feature-content">
+                                <h4>多彩な楽しみ方</h4>
+                                <p>冷やして、ぬる燗で、熱燗で、オンザロックで。様々な温度帯で楽しめる自由度の高さが魅力です。季節や料理、気分に合わせて、お好みの飲み方でお楽しみいただけます。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-row fade-in">
+                            <div class="feature-number">3</div>
+                            <div class="feature-content">
+                                <h4>日常を豊かにする</h4>
+                                <p>毎日の食事にも、友人との語らいにも、一人の時間にも。日常を特別なものに変える一杯です。会話と時間を豊かにし、新しい発見や出会いの扉を開きます。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 商品ショーケース -->
+            <div class="products-showcase">
+                <div class="container">
+                    <div class="showcase-header">
+                        <h3 class="showcase-title">九頭龍ラインナップ</h3>
+                        <p class="showcase-subtitle">それぞれ異なる個性を持つ九頭龍シリーズ</p>
+                    </div>
+                    
+                    <div class="products-detailed">
+                        <!-- 大吟醸九頭龍 -->
+                        <div class="product-detail fade-in">
+                            <div class="product-image-area">
+                                <div class="product-bottle">🍶</div>
+                            </div>
+                            <div class="product-info">
+                                <h4>大吟醸九頭龍</h4>
+                                <p class="product-subtitle">上品で洗練された大吟醸</p>
+                                <div class="product-specs-table">
+                                    <div class="spec-row">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">五百万石</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">50%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">アルコール度数</span>
+                                        <span class="spec-value">15%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">おすすめ温度</span>
+                                        <span class="spec-value">ぬる燗〜熱燗</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    五百万石を50%まで磨き上げた大吟醸。上品で洗練された味わいが特徴で、赤リンゴやラ・フランスの純粋な香り、透明感のあるクリーンな味わいが楽しめます。
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- 純米九頭龍 -->
+                        <div class="product-detail fade-in">
+                            <div class="product-image-area">
+                                <div class="product-bottle">🌾</div>
+                            </div>
+                            <div class="product-info">
+                                <h4>純米九頭龍</h4>
+                                <p class="product-subtitle">米の旨みを活かした純米酒</p>
+                                <div class="product-specs-table">
+                                    <div class="spec-row">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">五百万石</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">65%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">アルコール度数</span>
+                                        <span class="spec-value">14.5%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">おすすめ温度</span>
+                                        <span class="spec-value">冷〜ぬる燗〜熱燗</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    純米造りならではの米の旨みを活かした、バランスの良い味わいの一本。熟したバナナ、米、ジャスミンの優しい香りと、純米の甘みとやわらかな酸味が調和しています。
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- 一品九頭龍 -->
+                        <div class="product-detail fade-in">
+                            <div class="product-image-area">
+                                <div class="product-bottle">🥃</div>
+                            </div>
+                            <div class="product-info">
+                                <h4>一品九頭龍</h4>
+                                <p class="product-subtitle">九頭龍の定番酒</p>
+                                <div class="product-specs-table">
+                                    <div class="spec-row">
+                                        <span class="spec-label">原料米</span>
+                                        <span class="spec-value">国産米</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">精米歩合</span>
+                                        <span class="spec-value">65%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">アルコール度数</span>
+                                        <span class="spec-value">15%</span>
+                                    </div>
+                                    <div class="spec-row">
+                                        <span class="spec-label">おすすめ温度</span>
+                                        <span class="spec-value">冷〜ぬる燗〜熱燗</span>
+                                    </div>
+                                </div>
+                                <p class="product-description">
+                                    日常に寄り添う、親しみやすさとエレガンスを兼ね備えた九頭龍の定番酒。洋梨とレモンの繊細で上品な香りと、なめらかな舌触りとバランスの取れた甘みが特徴です。
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- 季節限定品セクション -->
+                        <div class="seasonal-products" style="margin-top: 4rem;">
+                            <h4 style="font-size: 2rem; text-align: center; margin-bottom: 3rem; color: var(--text-dark); font-family: 'Noto Serif JP', serif;">季節限定品</h4>
+                            
+                            <!-- 垂口 -->
+                            <div class="product-detail fade-in">
+                                <div class="product-image-area">
+                                    <div class="product-bottle">❄️</div>
+                                </div>
+                                <div class="product-info">
+                                    <h4>垂口（たれくち）</h4>
+                                    <p class="product-subtitle">11月発売の季節限定品</p>
+                                    <div class="product-specs-table">
+                                        <div class="spec-row">
+                                            <span class="spec-label">原料米</span>
+                                            <span class="spec-value">五百万石</span>
+                                        </div>
+                                        <div class="spec-row">
+                                            <span class="spec-label">精米歩合</span>
+                                            <span class="spec-value">65%</span>
+                                        </div>
+                                        <div class="spec-row">
+                                            <span class="spec-label">アルコール度数</span>
+                                            <span class="spec-value">18%</span>
+                                        </div>
+                                        <div class="spec-row">
+                                            <span class="spec-label">おすすめ温度</span>
+                                            <span class="spec-value">冷やして</span>
+                                        </div>
+                                    </div>
+                                    <p class="product-description">
+                                        搾りたての新酒を、うすにごりでお楽しみいただける季節限定品。フレッシュで生き生きとした味わいが特徴の特別な一本です。
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- 冷し酒 -->
+                            <div class="product-detail fade-in">
+                                <div class="product-image-area">
+                                    <div class="product-bottle">🧊</div>
+                                </div>
+                                <div class="product-info">
+                                    <h4>冷し酒（ひやしざけ）</h4>
+                                    <p class="product-subtitle">6月発売の夏限定酒</p>
+                                    <div class="product-specs-table">
+                                        <div class="spec-row">
+                                            <span class="spec-label">原料米</span>
+                                            <span class="spec-value">五百万石</span>
+                                        </div>
+                                        <div class="spec-row">
+                                            <span class="spec-label">精米歩合</span>
+                                            <span class="spec-value">65%</span>
+                                        </div>
+                                        <div class="spec-row">
+                                            <span class="spec-label">アルコール度数</span>
+                                            <span class="spec-value">18%</span>
+                                        </div>
+                                        <div class="spec-row">
+                                            <span class="spec-label">おすすめ温度</span>
+                                            <span class="spec-value">オンザロック</span>
+                                        </div>
+                                    </div>
+                                    <p class="product-description">
+                                        夏の暑さを涼やかに演出する、オンザロック専用の夏限定酒。氷で薄まることを計算した設計で、暑い夏にぴったりの爽やかな味わいをお楽しみいただけます。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>黒龍酒造</h3>
+                <p>伝統と革新の融合</p>
+                <p style="margin-top: 1rem;">1804年創業の歴史と技術</p>
+            </div>
+            <div class="footer-section">
+                <h3>ブランド</h3>
+                <p>黒龍 - 永遠へつながる一献</p>
+                <p>九頭龍 - 自由の扉をあける一杯</p>
+            </div>
+            <div class="footer-section">
+                <h3>黒龍酒造株式会社</h3>
+                <p>〒910-1203</p>
+                <p>福井県吉田郡永平寺町松岡春日1-38</p>
+                <p>代表者: 水野 直人</p>
+                <p>創業: 1804年</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 黒龍酒造株式会社. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AIサクラ チャットボット -->
+    <div class="chatbot-container">
+        <button class="chatbot-button animate-pulse" onclick="toggleChatbot()">
+            <img src="ai-sakura-icon.png" alt="AIサクラ" class="chatbot-avatar-btn">
+        </button>
+    </div>
+
+    <!-- AIサクラ チャットボットウィンドウ -->
+    <div id="chatbotWindow" class="chatbot-window" style="display: none;">
+        <!-- コンテンツはJavaScriptで動的に生成 -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/google-translate-api.js"></script>
+    <script src="js/ai-sakura-chatbot.js"></script>
+    
+    <script>
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // モバイルメニュー切り替え
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+        
+        // スクロールアニメーション
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // メディアクエリでモバイルメニューボタン表示制御
+        const mediaQuery = window.matchMedia('(max-width: 768px)');
+        function handleMediaQuery(e) {
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            if (e.matches) {
+                menuBtn.style.display = 'block';
+            } else {
+                menuBtn.style.display = 'none';
+                document.getElementById('mainNav').classList.remove('active');
+            }
+        }
+        mediaQuery.addListener(handleMediaQuery);
+        handleMediaQuery(mediaQuery);
+    </script>
+</body>
+</html>

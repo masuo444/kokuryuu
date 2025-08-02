@@ -1,0 +1,163 @@
+{
+  "brewery": {
+    "name": "黒龍酒造",
+    "nameEn": "Kokuryu Shuzo",
+    "established": "文化元年（1804年）",
+    "establishedEn": "Established in 1804",
+    "location": "福井県吉田郡永平寺町松岡春日1-38",
+    "locationEn": "1-38 Matsukoka Kasuga, Eiheiji-cho, Yoshida-gun, Fukui Prefecture",
+    "phone": "0776-61-6110",
+    "hours": "9:00-17:00",
+    "hoursEn": "9:00 AM - 5:00 PM",
+    "closedDays": "日曜日、祝日",
+    "closedDaysEn": "Sundays, Holidays",
+    "mainBrand": "黒龍",
+    "mainBrandEn": "Kokuryu",
+    "brandMeaning": "永遠につながる一献",
+    "brandMeaningEn": "A drink connecting to eternity",
+    "description": "文化元年（1804年）創業の福井県の老舗酒蔵。品質を重視し、手作りの技法を守り続け、「良い酒を造れば、人は必ず支持してくれる」という信念のもと酒造りを続けています。",
+    "descriptionEn": "A traditional sake brewery established in 1804 in Fukui Prefecture. Prioritizing quality over volume, we continue sake-making with the belief that 'if you make good sake, people will surely support you.'",
+    "logo": "ai-sakura-icon.png",
+    "heroImage": "kokuryu-hero.jpg",
+    "founder": "初代石田屋次郎左衛門",
+    "founderEn": "First-generation Ishidaya Jirozaemon",
+    "representative": "水野直人",
+    "representativeEn": "Naoto Mizuno"
+  },
+  "products": [
+    {
+      "name": "黒龍 大吟醸",
+      "nameEn": "Kokuryu Daiginjo",
+      "type": "大吟醸",
+      "typeEn": "Daiginjo",
+      "description": "最高級の酒米を丁寧に磨き上げた、永遠につながる一献。芳醇で優雅な香りと繊細な味わい。",
+      "descriptionEn": "Made from the finest sake rice polished to perfection. A drink connecting to eternity with fragrant, elegant aroma and delicate taste.",
+      "image": "kokuryu-daiginjo.jpg",
+      "price": "¥10,000",
+      "alcoholContent": "15.5%",
+      "capacity": "720ml"
+    },
+    {
+      "name": "黒龍 純米吟醸",
+      "nameEn": "Kokuryu Junmai Ginjo",
+      "type": "純米吟醸",
+      "typeEn": "Junmai Ginjo",
+      "description": "米本来の旨味を活かした上品な味わい。バランスの取れた香りと深い余韻。",
+      "descriptionEn": "Elegant taste that brings out the natural umami of rice. Balanced aroma with deep aftertaste.",
+      "image": "kokuryu-junmai-ginjo.jpg",
+      "price": "¥5,000",
+      "alcoholContent": "15.0%",
+      "capacity": "720ml"
+    },
+    {
+      "name": "九頭龍 純米",
+      "nameEn": "Kuzuryu Junmai",
+      "type": "純米酒",
+      "typeEn": "Junmai",
+      "description": "自由への扉を開く一献。福井県産米を使用した、力強くも優しい味わい。",
+      "descriptionEn": "A drink that opens the door to freedom. Made with Fukui Prefecture rice, offering a powerful yet gentle taste.",
+      "image": "kuzuryu-junmai.jpg",
+      "price": "¥3,200",
+      "alcoholContent": "15.0%",
+      "capacity": "720ml"
+    },
+    {
+      "name": "黒龍 特撰吟醸",
+      "nameEn": "Kokuryu Tokusen Ginjo",
+      "type": "吟醸",
+      "typeEn": "Ginjo",
+      "description": "伝統的な吟醸造りの技法を用いた、香り高く上品な味わいの吟醸酒。",
+      "descriptionEn": "Ginjo sake with fragrant and refined taste, made using traditional ginjo brewing techniques.",
+      "image": "kokuryu-ginjo.jpg",
+      "price": "¥4,000",
+      "alcoholContent": "15.5%",
+      "capacity": "720ml"
+    },
+    {
+      "name": "九頭龍 本醸造",
+      "nameEn": "Kuzuryu Honjozo",
+      "type": "本醸造",
+      "typeEn": "Honjozo",
+      "description": "毎日の食事に寄り添う、飲み飽きしない本醸造。すっきりとした味わい。",
+      "descriptionEn": "Honjozo that pairs well with daily meals. Clean and never tiring taste.",
+      "image": "kuzuryu-honjozo.jpg",
+      "price": "¥2,500",
+      "alcoholContent": "15.0%",
+      "capacity": "720ml"
+    },
+    {
+      "name": "黒龍 しずく",
+      "nameEn": "Kokuryu Shizuku",
+      "type": "大吟醸",
+      "typeEn": "Daiginjo",
+      "description": "袋吊りで一滴一滴丁寧に搾った、最高峰の大吟醸。限定生産品。",
+      "descriptionEn": "Premium daiginjo carefully extracted drop by drop using the fukurozuri method. Limited production.",
+      "image": "kokuryu-shizuku.jpg",
+      "price": "¥20,000",
+      "alcoholContent": "16.0%",
+      "capacity": "720ml"
+    }
+  ],
+  "history": [
+    {
+      "year": "1804",
+      "event": "文化元年、初代石田屋次郎左衛門が創業",
+      "eventEn": "Founded by first-generation Ishidaya Jirozaemon in the first year of Bunka era"
+    },
+    {
+      "year": "明治時代",
+      "event": "「黒龍」銘柄の誕生",
+      "eventEn": "Birth of the 'Kokuryu' brand during Meiji period"
+    },
+    {
+      "year": "昭和時代",
+      "event": "「九頭龍」銘柄の開発",
+      "eventEn": "Development of the 'Kuzuryu' brand during Showa period"
+    },
+    {
+      "year": "2024",
+      "event": "令和6酒造年度全国新酒鑑評会金賞受賞",
+      "eventEn": "Won Gold Prize at National New Sake Competition in 2024 brewing year"
+    }
+  ],
+  "contact": {
+    "address": "〒910-1133 福井県吉田郡永平寺町松岡春日1-38",
+    "addressEn": "1-38 Matsukoka Kasuga, Eiheiji-cho, Yoshida-gun, Fukui Prefecture 910-1133",
+    "mapUrl": "https://maps.google.com/...",
+    "email": "info@kokuryu.co.jp",
+    "website": "https://www.kokuryu.co.jp"
+  },
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "twitter": ""
+  },
+  "philosophy": {
+    "japanese": "なぜ酒を造るのか。私たちは答えます、人を感動させるためだと。至高の一滴は酔心を示す。酒は人と人、地域と地域、文化と文化をつなぐ。",
+    "english": "Why do we make sake? We answer: to move people. The supreme drop shows intoxication. Sake connects people, regions, and cultures."
+  },
+  "features": [
+    {
+      "title": "品質重視",
+      "titleEn": "Quality First",
+      "description": "生産量よりも品質を重視した酒造り"
+    },
+    {
+      "title": "手作りの技法",
+      "titleEn": "Handcrafted Methods",
+      "description": "伝統的な手作りの技法を守り続ける"
+    },
+    {
+      "title": "専門店での販売",
+      "titleEn": "Specialized Retail",
+      "description": "冷蔵設備と専門知識を持つ酒販店での販売を推奨"
+    }
+  ],
+  "seo": {
+    "title": "黒龍酒造 - 文化元年創業の福井県の老舗酒蔵",
+    "titleEn": "Kokuryu Shuzo - Traditional Sake Brewery Since 1804 in Fukui",
+    "description": "文化元年（1804年）創業の黒龍酒造。品質を重視し、「黒龍」「九頭龍」などの銘酒を醸す福井県の老舗酒蔵です。",
+    "descriptionEn": "Kokuryu Shuzo, established in 1804. A traditional sake brewery in Fukui Prefecture brewing premium sake brands like 'Kokuryu' and 'Kuzuryu' with focus on quality.",
+    "keywords": "黒龍酒造,黒龍,九頭龍,福井,日本酒,1804年創業,sake,kokuryu,kuzuryu"
+  }
+}

@@ -1,0 +1,305 @@
+/* 黒龍酒造専用テーマ */
+
+:root {
+    /* 黒龍カラーパレット - 高級感のある色合い */
+    --kokuryu-black: #1a1a1a;
+    --kokuryu-gold: #d4af37;
+    --kokuryu-silver: #c0c0c0;
+    --kokuryu-deep-blue: #1e3a5f;
+    --kokuryu-light-gray: #f8f9fa;
+    --kokuryu-dark-gray: #2c2c2c;
+    
+    /* メインカラーをオーバーライド */
+    --primary-color: var(--kokuryu-deep-blue);
+    --accent-color: var(--kokuryu-gold);
+    --text-color: var(--kokuryu-black);
+    --light-blue: var(--kokuryu-light-gray);
+    --sake-wave: var(--kokuryu-deep-blue);
+}
+
+/* ヘッダースタイルの調整 */
+.header {
+    background: linear-gradient(135deg, var(--kokuryu-black) 0%, var(--kokuryu-dark-gray) 100%);
+    box-shadow: 0 2px 20px rgba(26, 26, 26, 0.3);
+}
+
+.logo {
+    color: var(--kokuryu-gold);
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(212, 175, 55, 0.3);
+}
+
+/* ヒーローセクションの調整 */
+.hero {
+    background: linear-gradient(135deg, 
+        rgba(26, 26, 26, 0.8) 0%, 
+        rgba(30, 58, 95, 0.8) 50%, 
+        rgba(26, 26, 26, 0.8) 100%),
+        url('kokuryu-hero-bg.jpg') center/cover;
+    min-height: 70vh;
+}
+
+.hero-title {
+    color: var(--kokuryu-gold);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 4rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    letter-spacing: 0.1em;
+}
+
+.hero-subtitle {
+    color: var(--kokuryu-silver);
+    font-size: 1.4rem;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+    margin: 1rem 0 2rem;
+    letter-spacing: 0.05em;
+}
+
+/* ボタンスタイル */
+.btn {
+    background: linear-gradient(45deg, var(--kokuryu-gold), #f4d03f);
+    color: var(--kokuryu-black);
+    border: 2px solid var(--kokuryu-gold);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--kokuryu-black);
+    color: var(--kokuryu-gold);
+    border-color: var(--kokuryu-gold);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--kokuryu-gold);
+    border: 2px solid var(--kokuryu-gold);
+}
+
+.btn-outline:hover {
+    background: var(--kokuryu-gold);
+    color: var(--kokuryu-black);
+}
+
+/* セクションタイトル */
+.section-title {
+    color: var(--kokuryu-deep-blue);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(to right, var(--kokuryu-gold), var(--kokuryu-silver));
+    border-radius: 2px;
+}
+
+/* プロダクトカード */
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(26, 26, 26, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(26, 26, 26, 0.15);
+    border-color: var(--kokuryu-gold);
+}
+
+.product-name {
+    color: var(--kokuryu-deep-blue);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.product-type {
+    background: var(--kokuryu-gold);
+    color: var(--kokuryu-black);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* フィーチャータグ */
+.feature-tag {
+    background: linear-gradient(45deg, var(--kokuryu-deep-blue), #2c4a6b);
+    color: white;
+    border: 1px solid var(--kokuryu-gold);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.feature-tag:hover {
+    background: var(--kokuryu-gold);
+    color: var(--kokuryu-black);
+    transform: translateY(-2px);
+}
+
+/* About セクション */
+.about-content h3 {
+    color: var(--kokuryu-deep-blue);
+    font-family: 'Noto Serif JP', serif;
+}
+
+/* 歴史セクション */
+.timeline-item h3 {
+    color: var(--kokuryu-gold);
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 700;
+}
+
+/* フッター */
+.footer {
+    background: linear-gradient(135deg, var(--kokuryu-black) 0%, var(--kokuryu-dark-gray) 100%);
+    color: var(--kokuryu-light-gray);
+}
+
+.footer h3 {
+    color: var(--kokuryu-gold);
+    font-family: 'Noto Serif JP', serif;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--kokuryu-gold);
+    color: var(--kokuryu-silver);
+}
+
+/* チャットボットの調整 */
+.chatbot-button {
+    background: linear-gradient(45deg, var(--kokuryu-gold), #f4d03f);
+    border: 2px solid var(--kokuryu-deep-blue);
+}
+
+.ai-sakura-header {
+    background: linear-gradient(135deg, var(--kokuryu-deep-blue) 0%, var(--kokuryu-black) 100%);
+}
+
+.ai-sakura-info h3 {
+    color: var(--kokuryu-gold);
+}
+
+/* ナビゲーション */
+.nav-link {
+    color: var(--kokuryu-light-gray);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--kokuryu-gold);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+/* カード要素 */
+.card {
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    background: white;
+    box-shadow: 0 8px 25px rgba(26, 26, 26, 0.1);
+}
+
+.card:hover {
+    border-color: var(--kokuryu-gold);
+    box-shadow: 0 12px 35px rgba(26, 26, 26, 0.15);
+}
+
+/* アクセス情報 */
+.access-info {
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.95) 0%, 
+        rgba(248, 249, 250, 0.95) 100%);
+    border: 2px solid var(--kokuryu-gold);
+}
+
+.access-info h3 {
+    color: var(--kokuryu-deep-blue);
+    font-family: 'Noto Serif JP', serif;
+}
+
+/* 翻訳ドロップダウン */
+.translate-btn {
+    background: rgba(212, 175, 55, 0.2);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    color: var(--kokuryu-gold);
+}
+
+.translate-btn:hover {
+    background: var(--kokuryu-gold);
+    color: var(--kokuryu-black);
+}
+
+/* レスポンシブ調整 */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+/* アニメーション強化 */
+@keyframes kokuryu-glow {
+    0%, 100% { 
+        box-shadow: 0 0 5px rgba(212, 175, 55, 0.5); 
+    }
+    50% { 
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.8); 
+    }
+}
+
+.logo:hover {
+    animation: kokuryu-glow 2s ease-in-out infinite;
+}
+
+/* 高級感のある背景パターン */
+.section:nth-child(even) {
+    background: linear-gradient(135deg, 
+        rgba(248, 249, 250, 0.5) 0%, 
+        rgba(240, 240, 240, 0.5) 100%);
+}
+
+/* 製品グリッドの調整 */
+.product-grid {
+    gap: 2rem;
+}
+
+.product-card .product-image {
+    background: linear-gradient(135deg, 
+        rgba(30, 58, 95, 0.1) 0%, 
+        rgba(212, 175, 55, 0.1) 100%);
+}
+
+/* 特別なホバー効果 */
+.hover-gold:hover {
+    color: var(--kokuryu-gold);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    transition: all 0.3s ease;
+}

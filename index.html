@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黒龍酒造 - 永遠へつながる一献「黒龍」- 福井の老舗酒蔵</title>
+    <meta name="description" content="福井県永平寺町の老舗酒蔵「黒龍酒造」。1804年創業、人を感動させるために酒造りを続けています。代表銘柄「黒龍」「九頭龍」。">
+    <meta name="keywords" content="黒龍酒造, 黒龍, 九頭龍, 日本酒, 福井, 永平寺町, 石田屋二左衛門">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/japanese-modern.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/google-translate.css">
+    <link rel="stylesheet" href="css/ai-sakura-chatbot.css">
+    <link rel="stylesheet" href="css/mobile-responsive.css">
+    <link rel="stylesheet" href="css/header-mobile-style.css">
+    <link rel="stylesheet" href="css/kokuryu-theme.css">
+    
+    <style>
+        /* 黒龍ヒーローセクション */
+        .kokuryu-hero-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .kokuryu-hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(243, 156, 18, 0.08) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.02) 50%, transparent 70%);
+        }
+        
+        .kokuryu-hero-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="kokuryu-pattern" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M20 5 L35 20 L20 35 L5 20 Z" fill="none" stroke="rgba(212,175,55,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23kokuryu-pattern)"/></svg>') repeat;
+            animation: float-pattern 25s ease-in-out infinite;
+        }
+        
+        /* 九頭龍ヒーローセクション */
+        .kuzuryu-hero-section {
+            background: linear-gradient(135deg, #0f4c3a 0%, #1a5f4a 100%);
+            color: white;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .kuzuryu-hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(46, 204, 113, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(26, 188, 156, 0.12) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.03) 50%, transparent 70%);
+        }
+        
+        .kuzuryu-hero-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="kuzuryu-pattern" patternUnits="userSpaceOnUse" width="40" height="40"><path d="M20 5 Q30 15 20 25 Q10 15 20 5 Z" fill="none" stroke="rgba(46,204,113,0.06)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23kuzuryu-pattern)"/></svg>') repeat;
+            animation: float-pattern 25s ease-in-out infinite;
+        }
+        
+        @keyframes float-pattern {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            25% { transform: translateX(-10px) translateY(-5px); }
+            50% { transform: translateX(5px) translateY(-10px); }
+            75% { transform: translateX(-5px) translateY(5px); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-text {
+            animation: slideInLeft 1.2s ease-out;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif JP', serif;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hero-tagline {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, #d4af37, #f39c12);
+            color: #1a1a2e;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-outline-gold {
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-gold:hover {
+            background: #d4af37;
+            color: #1a1a2e;
+            transform: translateY(-2px);
+        }
+        
+        .btn-premium-green {
+            background: linear-gradient(135deg, #2ecc71, #1abc9c);
+            color: #0f4c3a;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .btn-premium-green:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.4);
+        }
+        
+        .btn-outline-green {
+            background: transparent;
+            color: #2ecc71;
+            border: 2px solid #2ecc71;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-green:hover {
+            background: #2ecc71;
+            color: #0f4c3a;
+            transform: translateY(-2px);
+        }
+        
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideInRight 1.2s ease-out;
+        }
+        
+        .premium-bottle-illustration,
+        .sake-bottle-illustration {
+            width: 300px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .premium-bottle-illustration::before,
+        .sake-bottle-illustration::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+        
+        .premium-bottle-illustration .emoji,
+        .sake-bottle-illustration .emoji {
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-tagline {
+                font-size: 1.4rem;
+            }
+            
+            .premium-bottle-illustration,
+            .sake-bottle-illustration {
+                width: 250px;
+                height: 300px;
+                font-size: 4rem;
+            }
+        }
+    </style>
+    
+    <!-- Template System -->
+    <script src="template-setup.js"></script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="ai-sakura-icon.png">
+    
+    <!-- OGP Tags -->
+    <meta property="og:title" content="黒龍酒造 - 永遠へつながる一献「黒龍」- 福井の老舗酒蔵">
+    <meta property="og:description" content="福井県永平寺町の老舗酒蔵「黒龍酒造」。1804年創業、人を感動させるために酒造りを続けています。代表銘柄「黒龍」「九頭龍」。">
+    <meta property="og:url" content="https://www.kokuryu.co.jp/ja">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/kokuryu-og-image.jpg">
+    <meta property="og:site_name" content="黒龍酒造">
+    <meta property="og:locale" content="ja_JP">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="黒龍酒造 - 永遠へつながる一献「黒龍」- 福井の老舗酒蔵">
+    <meta name="twitter:description" content="福井県永平寺町の老舗酒蔵「黒龍酒造」。1804年創業、人を感動させるために酒造りを続けています。代表銘柄「黒龍」「九頭龍」。">
+    <meta name="twitter:image" content="assets/images/kokuryu-og-image.jpg">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-content">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <a href="#" class="logo">黒龍酒造</a>
+            <div class="header-translate-container">
+                <div class="translate-dropdown">
+                    <button class="translate-btn" onclick="toggleTranslateDropdown()">
+                        <span class="current-lang-flag">🇯🇵</span>
+                        <span class="current-lang-text">日本語</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="translate-options" id="translateOptions" style="display: none;">
+                        <div class="translate-option" onclick="translateToLanguage('ja')">
+                            <span class="flag">🇯🇵</span>
+                            <span class="lang-name">日本語</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('en')">
+                            <span class="flag">🇺🇸</span>
+                            <span class="lang-name">English</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('ko')">
+                            <span class="flag">🇰🇷</span>
+                            <span class="lang-name">한국어</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('zh')">
+                            <span class="flag">🇨🇳</span>
+                            <span class="lang-name">中文</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav" id="mainNav">
+                <a href="#philosophy" class="nav-link">哲学</a>
+                <a href="brewing.html" class="nav-link">酒造り</a>
+                <a href="kokuryu.html" class="nav-link">黒龍</a>
+                <a href="kuzuryu.html" class="nav-link">九頭龍</a>
+                <a href="#distributors" class="nav-link">特約店</a>
+                <a href="#company" class="nav-link">会社概要</a>
+                <a href="#contact" class="nav-link">お問い合わせ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content fade-in">
+            <h1 class="hero-title animate-fade-in-up">黒龍酒造</h1>
+            <p class="hero-subtitle japanese-decoration animate-fade-in-up delay-200">永遠へつながる一献「黒龍」</p>
+            <p class="hero-subtitle japanese-decoration animate-fade-in-up delay-300">自由の扉をあける一杯「九頭龍」</p>
+            <a href="brewing.html" class="btn animate-fade-in-up delay-400 hover-lift">商品を見る</a>
+        </div>
+    </section>
+
+    <!-- 蔵元について -->
+    <section id="philosophy" class="section scroll-fade">
+        <h2 class="section-title">黒龍酒造の哲学</h2>
+        <div class="about-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+            <div class="about-text">
+                <h3 style="font-family: var(--font-japanese); font-size: 1.8rem; margin-bottom: 1rem; color: var(--primary-color);">人を感動させるために</h3>
+                <p style="line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.2rem; font-weight: 500; color: var(--primary-color);">
+                    「なぜ酒を作るのかととわれれば、私たちはこう答えます。人を感動させるためである、と。」
+                </p>
+                <p style="line-height: 1.8; margin-bottom: 1.5rem;">
+                    文化元年（1804年）、石田屋二左衛門により創業された黒龍酒造。220年以上にわたり、
+                    品質第一の酒造りを貫いてまいりました。
+                </p>
+                <p style="line-height: 1.8; margin-bottom: 1.5rem;">
+                    私たちは生産量よりも品質を重視し、伝統的な手造りの手法を守り続けています。
+                    一杯の酒を通じて、人々に感動を与えることが私たちの使命です。
+                </p>
+                <div class="features-list" style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem;">
+                    <span class="feature-tag animate-fade-in-up delay-100 hover-lift" style="background: var(--sake-wave); color: white; padding: 0.5rem 1.5rem; border-radius: 20px; font-size: 0.9rem; cursor: pointer;">1804年創業</span>
+                    <span class="feature-tag animate-fade-in-up delay-200 hover-lift" style="background: var(--sake-wave); color: white; padding: 0.5rem 1.5rem; border-radius: 20px; font-size: 0.9rem; cursor: pointer;">品質第一主義</span>
+                    <span class="feature-tag animate-fade-in-up delay-300 hover-lift" style="background: var(--sake-wave); color: white; padding: 0.5rem 1.5rem; border-radius: 20px; font-size: 0.9rem; cursor: pointer;">手造りの伝統</span>
+                </div>
+            </div>
+            <div class="about-image card" style="height: 400px; background: var(--light-blue); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                <div style="position: absolute; inset: 0; background: var(--sake-wave); opacity: 0.1;"></div>
+                <div style="text-align: center; z-index: 1;">
+                    <div style="font-size: 4rem; color: var(--primary-color); margin-bottom: 1rem;">🍶</div>
+                    <p style="color: var(--primary-color); font-family: var(--font-japanese);">伝統の酒造り</p>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- 黒龍セクション -->
+    <section class="kokuryu-hero-section scroll-fade">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">黒龍</h1>
+                <p class="hero-tagline">永遠へつながる一献。</p>
+                <p class="hero-description">
+                    伝統の技と現代の感性が巡り合う、最高峰の日本酒。
+                    一滴一滴に込められた職人の想いと、長年培われた技術が生み出す深い味わい。
+                    特別な瞬間に相応しい、永遠へつながる一献です。
+                </p>
+                <div class="hero-cta">
+                    <a href="kokuryu.html" class="btn-premium">極みの酒を見る</a>
+                    <a href="kokuryu.html#philosophy" class="btn-outline-gold">黒龍の想い</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="premium-bottle-illustration">
+                    <span class="emoji">🏆</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 九頭龍セクション -->
+    <section class="kuzuryu-hero-section scroll-fade">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">九頭龍</h1>
+                <p class="hero-tagline">自由の扉をあける一杯。</p>
+                <p class="hero-description">
+                    気軽に楽しめる、新しい発想と感性で生まれた日本酒。自由な発想から生まれた味わいは、
+                    日常の食事から特別な時間まで、幅広いシーンで会話と時間を豊かにします。
+                </p>
+                <div class="hero-cta">
+                    <a href="kuzuryu.html" class="btn-premium-green">商品を見る</a>
+                    <a href="kuzuryu.html#philosophy" class="btn-outline-green">九頭龍の想い</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="sake-bottle-illustration">
+                    <span class="emoji">🍃</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 会社概要 -->
+    <section id="company" class="section scroll-fade">
+        <h2 class="section-title">会社概要</h2>
+        <div class="company-content" style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <div class="company-info" style="margin-top: 3rem;">
+                <div class="company-item card" style="margin-bottom: 2rem; padding: 2rem; text-align: left;">
+                    <h3 style="font-family: var(--font-japanese); color: var(--primary-color); margin-bottom: 1rem; text-align: center;">黒龍酒造株式会社</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                        <div>
+                            <p><strong>創業者:</strong> 石田屋二左衛門</p>
+                            <p><strong>創業:</strong> 1804年（文化元年）</p>
+                            <p><strong>代表者:</strong> 水野直人</p>
+                        </div>
+                        <div>
+                            <p><strong>所在地:</strong> 福井県吉田郡永平寺町松岡春日1-38</p>
+                            <p><strong>主要酒子:</strong> 黒龍・九頭龍</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="philosophy-quote" style="background: var(--light-blue); padding: 3rem; border-radius: 10px; margin-top: 3rem;">
+                    <h3 style="font-family: var(--font-japanese); color: var(--primary-color); margin-bottom: 2rem;">酒造りの哲学</h3>
+                    <p style="font-size: 1.2rem; line-height: 1.8; font-style: italic; color: var(--primary-color);">
+                        「なぜ酒を作るのかととわれれば、私たちはこう答えます。<br>
+                        人を感動させるためである、と。」
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- お問い合わせ -->
+    <section id="contact" class="section scroll-fade" style="background: var(--light-blue);">
+        <h2 class="section-title">お問い合わせ・アクセス</h2>
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div class="contact-info card" style="padding: 3rem; text-align: center;">
+                <h3 style="font-family: var(--font-japanese); font-size: 1.8rem; margin-bottom: 2rem; color: var(--primary-color);">黒龍酒造株式会社</h3>
+                <div style="line-height: 2; margin-bottom: 2rem;">
+                    <p><strong>住所:</strong> 〒910-1203 福井県吉田郡永平寺町松岡春日1-38</p>
+                    <p><strong>代表者:</strong> 水野 直人</p>
+                    <p><strong>創業:</strong> 1804年（文化元年）</p>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <a href="https://www.kokuryu.co.jp/ja" class="btn btn-outline" target="_blank">🌐 公式サイト</a>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>黒龍酒造</h3>
+                <p>永遠へつながる一献「黒龍」</p>
+                <p>自由の扉をあける一杯「九頭龍」</p>
+                <p style="margin-top: 1rem;">人を感動させるための酒造り</p>
+            </div>
+            <div class="footer-section">
+                <h3>品質へのこだわり</h3>
+                <p>伝統的な手造り製法</p>
+                <p>生産量より品質を優先</p>
+                <p>感動を与える日本酒づくり</p>
+            </div>
+            <div class="footer-section">
+                <h3>所在地・連絡先</h3>
+                <p>〒910-1203</p>
+                <p>福井県吉田郡永平寺町松岡春日1-38</p>
+                <p>代表者: 水野 直人</p>
+                <p>創業: 1804年</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 黒龍酒造株式会社. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AIサクラ チャットボット -->
+    <div class="chatbot-container">
+        <button class="chatbot-button animate-pulse" onclick="toggleChatbot()">
+            <img src="ai-sakura-icon.png" alt="AIサクラ" class="chatbot-avatar-btn">
+        </button>
+    </div>
+
+    <!-- AIサクラ チャットボットウィンドウ -->
+    <div id="chatbotWindow" class="chatbot-window" style="display: none;">
+        <!-- コンテンツはJavaScriptで動的に生成 -->
+    </div>
+
+    <!-- Google翻訳要素 -->
+    <div id="google_translate_element" style="display: none;"></div>
+    
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/google-translate-api.js"></script>
+    <script src="js/ai-sakura-chatbot.js"></script>
+    <script>
+        // スクロールアニメーション
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-fade').forEach(el => {
+            observer.observe(el);
+        });
+
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 商品詳細表示（仮実装）
+        function showProductDetail(productId) {
+            const products = {
+                'kokuryu': '黒龍\n永遠へつながる一献\n\n伝統の技と現代の感性が巡りあう、最高峰の日本酒。\n特別な瞬間に相ふさしい永遠へつながる一献です。',
+                'kuzuryu': '九頭龍\n自由の扉をあける一杯\n\n気軽に楽しめる、新しい発想と感性で生まれた日本酒。\n会話と時間を豊かにし、自由の扉をあける一杯です。',
+                'distributors': '特約店\n全国の取扱店情報\n\n黒龍・九頭龍をお求めいただける全国の特約店をご紹介いたします。\nお近くの酒販店でお求めください。',
+            };
+            alert(products[productId] || '情報が見つかりません。');
+        }
+
+        // チャットボット機能はai-sakura-chatbot.jsで処理
+
+
+        // モバイルメニュー切り替え
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+
+        // メディアクエリでモバイルメニューボタン表示制御
+        const mediaQuery = window.matchMedia('(max-width: 768px)');
+        function handleMediaQuery(e) {
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            if (e.matches) {
+                menuBtn.style.display = 'block';
+            } else {
+                menuBtn.style.display = 'none';
+                document.getElementById('mainNav').classList.remove('active');
+            }
+        }
+        mediaQuery.addListener(handleMediaQuery);
+        handleMediaQuery(mediaQuery);
+        
+        // モバイル用のタッチイベント最適化
+        if (window.innerWidth <= 768) {
+            // パッシブリスナーでスクロール性能向上
+            document.addEventListener('touchstart', function(){}, {passive: true});
+            document.addEventListener('touchmove', function(){}, {passive: true});
+        }
+    </script>
+</body>
+</html>

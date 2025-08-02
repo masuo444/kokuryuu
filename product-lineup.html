@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酒造り | 黒龍酒造 - 黒龍・九頭龍</title>
+    <meta name="description" content="黒龍酒造の酒造り。「永遠へつながる一献」黒龍と「自由の扉をあける一杯」九頭龍。">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/japanese-modern.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/google-translate.css">
+    <link rel="stylesheet" href="css/ai-sakura-chatbot.css">
+    <link rel="stylesheet" href="css/mobile-responsive.css">
+    <link rel="stylesheet" href="css/header-mobile-style.css">
+    <link rel="stylesheet" href="css/kokuryu-theme.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="ai-sakura-icon.png">
+    
+    <!-- OGP Tags -->
+    <meta property="og:title" content="酒造り | 黒龍酒造 - 黒龍・九頭龍">
+    <meta property="og:description" content="黒龍酒造の酒造り。「永遠へつながる一献」黒龍と「自由の扉をあける一杯」九頭龍。">
+    <meta property="og:url" content="https://www.kokuryu.co.jp/ja/product-lineup.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/kokuryu-og-image.jpg">
+    <meta property="og:site_name" content="黒龍酒造">
+    <meta property="og:locale" content="ja_JP">
+    
+    <style>
+        .product-hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 6rem 0 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('assets/images/sake-pattern.svg') repeat;
+            opacity: 0.1;
+        }
+        
+        .product-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .product-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif JP', serif;
+        }
+        
+        .product-hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+        
+        .products-main {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .product-series {
+            margin-bottom: 5rem;
+        }
+        
+        .series-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .series-title {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            font-family: 'Noto Serif JP', serif;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .series-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 2px;
+        }
+        
+        .series-tagline {
+            font-size: 1.4rem;
+            color: #6c757d;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .series-description {
+            font-size: 1.1rem;
+            color: #6c757d;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            height: 250px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .product-image .sake-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .product-badge.kokuryu {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+        
+        .product-badge.kuzuryu {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+        
+        .product-content {
+            padding: 2rem;
+        }
+        
+        .product-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-family: 'Noto Serif JP', serif;
+        }
+        
+        .product-tagline {
+            font-size: 1rem;
+            color: #6c757d;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .product-description {
+            color: #6c757d;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-tag {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .product-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .series-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-content">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <a href="index.html" class="logo">黒龍酒造</a>
+            <div class="header-translate-container">
+                <div class="translate-dropdown">
+                    <button class="translate-btn" onclick="toggleTranslateDropdown()">
+                        <span class="current-lang-flag">🇯🇵</span>
+                        <span class="current-lang-text">日本語</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="translate-options" id="translateOptions" style="display: none;">
+                        <div class="translate-option" onclick="translateToLanguage('ja')">
+                            <span class="flag">🇯🇵</span>
+                            <span class="lang-name">日本語</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('en')">
+                            <span class="flag">🇺🇸</span>
+                            <span class="lang-name">English</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('ko')">
+                            <span class="flag">🇰🇷</span>
+                            <span class="lang-name">한국어</span>
+                        </div>
+                        <div class="translate-option" onclick="translateToLanguage('zh')">
+                            <span class="flag">🇨🇳</span>
+                            <span class="lang-name">中文</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav" id="mainNav">
+                <a href="index.html#philosophy" class="nav-link">哲学</a>
+                <a href="product-lineup.html" class="nav-link active">酒造り</a>
+                <a href="kokuryu.html" class="nav-link">黒龍</a>
+                <a href="kuzuryu.html" class="nav-link">九頭龍</a>
+                <a href="index.html#distributors" class="nav-link">特約店</a>
+                <a href="index.html#company" class="nav-link">会社概要</a>
+                <a href="index.html#contact" class="nav-link">お問い合わせ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="product-hero">
+        <div class="product-hero-content fade-in">
+            <h1>黒龍・九頭龍 酒造り</h1>
+            <p>「永遠へつながる一献」黒龍</p>
+            <p>「自由の扉をあける一杯」九頭龍</p>
+        </div>
+    </section>
+
+    <!-- メインコンテンツ -->
+    <main class="products-main">
+        <div class="container">
+            
+            <!-- 黒龍シリーズ -->
+            <section class="product-series fade-in">
+                <div class="series-header">
+                    <h2 class="series-title">黒龍</h2>
+                    <p class="series-tagline">「永遠へつながる一献」</p>
+                    <p class="series-description">
+                        伝統の技と現代の感性が巡り合う、最高峰の日本酒。一滴一滴に込められた職人の想いと、
+                        長年培われた技術が生み出す深い味わい。特別な瞬間に相応しい、永遠へつながる一献です。
+                    </p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card hover-lift animate-scale-in delay-100">
+                        <div class="product-image">
+                            <div class="product-badge kokuryu">プレミアム</div>
+                            <div class="sake-icon">🍶</div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-name">黒龍 大吟醸</h3>
+                            <p class="product-tagline">最高峰の技術で醸した逸品</p>
+                            <p class="product-description">
+                                厳選された酒米を丁寧に磨き上げ、伝統の技法で醸造。華やかな香りと繊細な味わいが調和した、
+                                黒龍の代表的な大吟醸酒です。
+                            </p>
+                            <div class="product-features">
+                                <span class="feature-tag">大吟醸</span>
+                                <span class="feature-tag">華やかな香り</span>
+                                <span class="feature-tag">繊細な味わい</span>
+                            </div>
+                            <a href="kokuryu.html" class="btn btn-outline hover-glow" style="display: block; text-align: center; margin-top: 1rem; text-decoration: none;">黒龍の詳細を見る</a>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card hover-lift animate-scale-in delay-200">
+                        <div class="product-image">
+                            <div class="product-badge kokuryu">純米</div>
+                            <div class="sake-icon">🌾</div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-name">黒龍 純米吟醸</h3>
+                            <p class="product-tagline">米の旨みを活かした逸品</p>
+                            <p class="product-description">
+                                純米造りならではの深い味わいと上品な香り。米の持つ本来の旨みを最大限に引き出し、
+                                バランスの取れた美しい仕上がりです。
+                            </p>
+                            <div class="product-features">
+                                <span class="feature-tag">純米吟醸</span>
+                                <span class="feature-tag">米の旨み</span>
+                                <span class="feature-tag">上品な香り</span>
+                            </div>
+                            <a href="kokuryu.html" class="btn btn-outline hover-glow" style="display: block; text-align: center; margin-top: 1rem; text-decoration: none;">黒龍の詳細を見る</a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="kokuryu.html" class="btn hover-lift" style="background: linear-gradient(135deg, var(--kokuryu-gold, #d4af37), var(--kokuryu-accent, #f39c12)); color: var(--kokuryu-primary, #1a1a2e); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s ease; margin-right: 1rem;">黒龍専用ページへ</a>
+                </div>
+            </section>
+            
+            <!-- 九頭龍シリーズ -->
+            <section class="product-series fade-in">
+                <div class="series-header">
+                    <h2 class="series-title">九頭龍</h2>
+                    <p class="series-tagline">「自由の扉をあける一杯」</p>
+                    <p class="series-description">
+                        気軽に楽しめる、新しい発想と感性で生まれた日本酒。自由な発想から生まれた味わいは、
+                        日常の食事から特別な時間まで、幅広いシーンで会話と時間を豊かにします。
+                    </p>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card hover-lift animate-scale-in delay-300">
+                        <div class="product-image">
+                            <div class="product-badge kuzuryu">カジュアル</div>
+                            <div class="sake-icon">🍃</div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-name">九頭龍 純米</h3>
+                            <p class="product-tagline">毎日楽しめる美味しさ</p>
+                            <p class="product-description">
+                                日常の食事に寄り添う、親しみやすい味わいの純米酒。飲み飽きしない軽やかさと、
+                                しっかりとした米の旨みが調和した一本です。
+                            </p>
+                            <div class="product-features">
+                                <span class="feature-tag">純米酒</span>
+                                <span class="feature-tag">軽やか</span>
+                                <span class="feature-tag">食中酒</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card hover-lift animate-scale-in delay-400">
+                        <div class="product-image">
+                            <div class="product-badge kuzuryu">フレッシュ</div>
+                            <div class="sake-icon">❄️</div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-name">九頭龍 吟醸</h3>
+                            <p class="product-tagline">爽やかな吟醸香</p>
+                            <p class="product-description">
+                                フルーティーな香りと軽快な味わいが特徴の吟醸酒。冷やして飲むことで、
+                                より一層爽やかな風味をお楽しみいただけます。
+                            </p>
+                            <div class="product-features">
+                                <span class="feature-tag">吟醸</span>
+                                <span class="feature-tag">フルーティー</span>
+                                <span class="feature-tag">軽快</span>
+                            </div>
+                            <a href="kuzuryu.html" class="btn btn-outline hover-glow" style="display: block; text-align: center; margin-top: 1rem; text-decoration: none;">九頭龍の詳細を見る</a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="kuzuryu.html" class="btn hover-lift" style="background: linear-gradient(135deg, var(--kuzuryu-primary, #2ecc71), var(--kuzuryu-secondary, #27ae60)); color: white; padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s ease;">九頭龍専用ページへ</a>
+                </div>
+            </section>
+            
+            <!-- 酒造りの哲学 -->
+            <section class="product-series fade-in">
+                <div class="series-header">
+                    <h2 class="series-title">酒造りの哲学</h2>
+                    <p class="series-description" style="font-size: 1.3rem; color: var(--primary-color); font-weight: 500; font-style: italic;">
+                        「なぜ酒を作るのかととわれれば、私たちはこう答えます。<br>
+                        人を感動させるためである、と。」
+                    </p>
+                </div>
+                <div class="philosophy-content" style="background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto;">
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: #6c757d; margin-bottom: 2rem;">
+                        文化元年（1804年）、石田屋二左衛門により創業された黒龍酒造。220年以上にわたり、品質第一の酒造りを貫いてまいりました。
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: #6c757d; margin-bottom: 2rem;">
+                        私たちは生産量よりも品質を重視し、伝統的な手造りの手法を守り続けています。一杯の酒を通じて、人々に感動を与えることが私たちの使命です。
+                    </p>
+                    <div class="philosophy-features" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem;">
+                        <div class="feature-item" style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏮</div>
+                            <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">伝統</h4>
+                            <p style="font-size: 0.9rem; color: #6c757d;">1804年創業の歴史</p>
+                        </div>
+                        <div class="feature-item" style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">✨</div>
+                            <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">品質</h4>
+                            <p style="font-size: 0.9rem; color: #6c757d;">生産量より品質優先</p>
+                        </div>
+                        <div class="feature-item" style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🤚</div>
+                            <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">手造り</h4>
+                            <p style="font-size: 0.9rem; color: #6c757d;">伝統的な手造り製法</p>
+                        </div>
+                        <div class="feature-item" style="text-align: center; padding: 1rem;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">❤️</div>
+                            <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">感動</h4>
+                            <p style="font-size: 0.9rem; color: #6c757d;">人を感動させる酒造り</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>黒龍酒造</h3>
+                <p>永遠へつながる一献「黒龍」</p>
+                <p>自由の扉をあける一杯「九頭龍」</p>
+                <p style="margin-top: 1rem;">人を感動させるための酒造り</p>
+            </div>
+            <div class="footer-section">
+                <h3>品質へのこだわり</h3>
+                <p>伝統的な手造り製法</p>
+                <p>生産量より品質を優先</p>
+                <p>感動を与える日本酒づくり</p>
+            </div>
+            <div class="footer-section">
+                <h3>所在地・連絡先</h3>
+                <p>〒910-1203</p>
+                <p>福井県吉田郡永平寺町松岡春日1-38</p>
+                <p>代表者: 水野 直人</p>
+                <p>創業: 1804年</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 黒龍酒造株式会社. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/google-translate-api.js"></script>
+    <script src="js/ai-sakura-chatbot.js"></script>
+    
+    <script>
+        // スクロールアニメーション
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // モバイルメニュー切り替え
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+
+        // メディアクエリでモバイルメニューボタン表示制御
+        const mediaQuery = window.matchMedia('(max-width: 768px)');
+        function handleMediaQuery(e) {
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            if (e.matches) {
+                menuBtn.style.display = 'block';
+            } else {
+                menuBtn.style.display = 'none';
+                document.getElementById('mainNav').classList.remove('active');
+            }
+        }
+        mediaQuery.addListener(handleMediaQuery);
+        handleMediaQuery(mediaQuery);
+    </script>
+</body>
+</html>
